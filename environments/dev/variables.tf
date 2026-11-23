@@ -1,0 +1,32 @@
+variable "aws_region" {
+  type        = string
+  default     = "us-east-1"
+  description = "Région de déploiement"
+}
+
+variable "project_name" {
+  type        = string
+  default     = "cloud5"
+  description = "Préfixe de nommage"
+}
+
+variable "environment" {
+  type        = string
+  default     = "dev"
+  description = "Nom de l'environnement"
+  validation {
+    condition     = contains(["dev", "test", "prod"], var.environment)
+    error_message = "environment doit être dev, test ou prod."
+  }
+}
+
+variable "owner" {
+  type        = string
+  description = "Propriétaire des ressources (tag Owner)"
+}
+
+variable "vpc_cidr" {
+  type        = string
+  default     = "10.20.0.0/16"
+  description = "Bloc réseau principal"
+}
