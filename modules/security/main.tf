@@ -36,7 +36,7 @@ resource "aws_vpc_security_group_egress_rule" "alb_to_app" {
 # Security Group applicatif
 resource "aws_security_group" "app" {
   name        = "${var.name_prefix}-app-sg"
-  description = "Instances applicatives: trafic Web depuis l'ALB uniquement"
+  description = "Instances applicatives: trafic Web depuis le SG de l ALB uniquement"
   vpc_id      = var.vpc_id
   tags        = { Name = "${var.name_prefix}-app-sg" }
 }
@@ -53,7 +53,7 @@ resource "aws_vpc_security_group_ingress_rule" "app_from_alb" {
 resource "aws_vpc_security_group_ingress_rule" "app_admin_ssh" {
   count             = var.admin_cidr == null ? 0 : 1
   security_group_id = aws_security_group.app.id
-  description       = "SSH administration limité"
+  description       = "SSH administration limite"
   cidr_ipv4         = var.admin_cidr
   from_port         = 22
   to_port           = 22
@@ -62,12 +62,12 @@ resource "aws_vpc_security_group_ingress_rule" "app_admin_ssh" {
 
 resource "aws_vpc_security_group_egress_rule" "app_out" {
   security_group_id = aws_security_group.app.id
-  description       = "Sortie (mises à jour via NAT)"
+  description       = "Sortie (mises a jour via NAT)"
   cidr_ipv4         = "0.0.0.0/0"
   ip_protocol       = "-1"
 }
 
-# Security Group de la base de données
+# Security Group de la base de donnees
 resource "aws_security_group" "db" {
   name        = "${var.name_prefix}-db-sg"
   description = "Base de donnees: connexions depuis le SG applicatif uniquement"
@@ -84,7 +84,7 @@ resource "aws_vpc_security_group_ingress_rule" "db_from_app" {
   ip_protocol                  = "tcp"
 }
 
-# Profil IAM existant (Learner Lab : création de rôles bloquée)
+# Profil IAM existant (Learner Lab : creation de roles bloquee)
 data "aws_iam_instance_profile" "app" {
   name = var.instance_profile_name
 }
