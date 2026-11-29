@@ -30,3 +30,20 @@ variable "vpc_cidr" {
   default     = "10.20.0.0/16"
   description = "Bloc réseau principal"
 }
+variable "instance_type" {
+  type        = string
+  default     = "t3.micro"
+  description = "Type d'instance"
+}
+
+variable "min_size" {
+  type        = number
+  default     = 2
+  description = "Nombre minimal d'instances"
+}
+
+variable "max_size" {
+  type        = number
+  default     = 4
+  description = "Nombre maximal d'instances"
+}
