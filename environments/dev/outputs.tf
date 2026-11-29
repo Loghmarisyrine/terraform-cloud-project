@@ -13,3 +13,6 @@ output "private_app_subnet_ids" {
 output "private_db_subnet_ids" {
   value = module.network.private_db_subnet_ids
 }
+output "alb_dns_name" {
+  value = module.load_balancer.alb_dns_name
+}
