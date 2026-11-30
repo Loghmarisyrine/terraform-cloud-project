@@ -1,0 +1,2 @@
+# Copier ce fichier en terraform.tfvars et adapter la valeur.
+owner = "votre-nom"
