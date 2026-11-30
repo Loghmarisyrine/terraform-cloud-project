@@ -55,3 +55,7 @@ module "database" {
   instance_class        = var.db_instance_class
   db_password           = var.db_password
 }
+module "storage" {
+  source      = "../../modules/storage"
+  bucket_name = var.storage_bucket_name
+}
