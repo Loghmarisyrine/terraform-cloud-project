@@ -22,3 +22,6 @@ output "asg_name" {
 output "db_endpoint" {
   value = module.database.db_endpoint
 }
+output "storage_bucket_name" {
+  value = module.storage.bucket_name
+}

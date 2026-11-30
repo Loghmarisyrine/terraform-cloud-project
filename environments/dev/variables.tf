@@ -58,3 +58,8 @@ variable "db_password" {
   sensitive   = true
   description = "Mot de passe administrateur de la base (fichier secrets.auto.tfvars, jamais dans Git)"
 }
+variable "storage_bucket_name" {
+  type        = string
+  default     = "cloud5-dev-assets-syrine2026"
+  description = "Nom du bucket S3 applicatif (créé au préalable)"
+}
