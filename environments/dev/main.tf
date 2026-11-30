@@ -20,7 +20,7 @@ module "network" {
   public_subnet_cidrs      = ["10.20.1.0/24", "10.20.2.0/24"]
   private_app_subnet_cidrs = ["10.20.11.0/24", "10.20.12.0/24"]
   private_db_subnet_cidrs  = ["10.20.21.0/24", "10.20.22.0/24"]
-  single_nat_gateway       = true
+  single_nat_gateway       = var.single_nat_gateway
 }
 module "security" {
   source      = "../../modules/security"
@@ -48,12 +48,15 @@ module "compute" {
   desired_capacity      = var.min_size
 }
 module "database" {
-  source                = "../../modules/database"
-  name_prefix           = local.name_prefix
-  private_db_subnet_ids = module.network.private_db_subnet_ids
-  db_sg_id              = module.security.db_sg_id
-  instance_class        = var.db_instance_class
-  db_password           = var.db_password
+  source                  = "../../modules/database"
+  name_prefix             = local.name_prefix
+  private_db_subnet_ids   = module.network.private_db_subnet_ids
+  db_sg_id                = module.security.db_sg_id
+  instance_class          = var.db_instance_class
+  db_password             = var.db_password
+  multi_az                = var.db_multi_az
+  skip_final_snapshot     = var.db_skip_final_snapshot
+  backup_retention_period = var.db_backup_retention_period
 }
 module "storage" {
   source      = "../../modules/storage"

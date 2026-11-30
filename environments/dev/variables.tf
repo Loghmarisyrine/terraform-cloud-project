@@ -63,3 +63,26 @@ variable "storage_bucket_name" {
   default     = "cloud5-dev-assets-syrine2026"
   description = "Nom du bucket S3 applicatif (créé au préalable)"
 }
+variable "single_nat_gateway" {
+  type        = bool
+  default     = true
+  description = "Une seule NAT Gateway (économie) ou une par zone"
+}
+
+variable "db_multi_az" {
+  type        = bool
+  default     = false
+  description = "Base de données Multi-AZ"
+}
+
+variable "db_skip_final_snapshot" {
+  type        = bool
+  default     = true
+  description = "Ignorer le snapshot final à la suppression de la base"
+}
+
+variable "db_backup_retention_period" {
+  type        = number
+  default     = 1
+  description = "Conservation des sauvegardes en jours"
+}
