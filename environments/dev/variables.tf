@@ -47,3 +47,14 @@ variable "max_size" {
   default     = 4
   description = "Nombre maximal d'instances"
 }
+variable "db_instance_class" {
+  type        = string
+  default     = "db.t3.micro"
+  description = "Classe RDS"
+}
+
+variable "db_password" {
+  type        = string
+  sensitive   = true
+  description = "Mot de passe administrateur de la base (fichier secrets.auto.tfvars, jamais dans Git)"
+}
