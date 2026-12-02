@@ -8,3 +8,4 @@ crash.log
 terraform.tfvars
 *.auto.tfvars
 .env
+modules/**/.terraform.lock.hcl
